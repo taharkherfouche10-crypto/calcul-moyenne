@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Calcul Moyenne Universitaire</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Calcul de la moyenne</h2>
+
+  <input type="number" id="examen" placeholder="Note examen">
+  <input type="number" id="td" placeholder="Note TD (laisser vide si pas de TD)">
+
+  <button onclick="calculer()">Calculer</button>
+
+  <div class="result" id="resultat"></div>
+</div>
+
+<script>
+function calculer() {
+  let examen = parseFloat(document.getElementById("examen").value);
+  let td = document.getElementById("td").value;
+
+  let note;
+  if (td === "") {
+    note = examen;
+  } else {
+    note = examen * 0.6 + parseFloat(td) * 0.4;
+  }
+
+  document.getElementById("resultat").innerText =
+    "Note finale = " + note.toFixed(2);
+}
+</script>
+
+</body>
+</html>
